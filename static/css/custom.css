@@ -1,0 +1,173 @@
+/* =========================
+   HelpDesk UI - Professional
+   ========================= */
+
+:root{
+  --bg: #0b1220;            /* fondo navbar/acentos */
+  --surface: #ffffff;        /* cards */
+  --surface-2: #f6f8fc;      /* fondo general */
+  --text: #0f172a;           /* texto principal */
+  --muted: #64748b;          /* texto secundario */
+  --border: #e5e7eb;
+
+  --primary: #2563eb;
+  --primary-2:#1d4ed8;
+  --success:#16a34a;
+  --warning:#f59e0b;
+  --danger:#ef4444;
+  --info:#06b6d4;
+
+  --radius: 16px;
+  --shadow: 0 10px 30px rgba(15, 23, 42, .08);
+}
+
+/* Base */
+body{
+  background: linear-gradient(180deg, #f8fafc 0%, var(--surface-2) 60%, #eef2ff 100%);
+  color: var(--text);
+}
+
+a { text-decoration: none; }
+a:hover{ text-decoration: underline; }
+
+/* Navbar */
+.navbar{
+  background: radial-gradient(1200px 400px at 10% 0%, rgba(37,99,235,.35) 0%, rgba(11,18,32,1) 55%) !important;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.navbar .navbar-brand, .navbar .nav-link, .navbar .navbar-text{
+  color: rgba(255,255,255,.92) !important;
+}
+.navbar .nav-link{
+  opacity: .9;
+}
+.navbar .nav-link:hover{
+  opacity: 1;
+}
+.navbar .btn-outline-light{
+  border-color: rgba(255,255,255,.35);
+}
+
+/* Container spacing */
+.page-wrap{
+  padding-top: 28px;
+  padding-bottom: 40px;
+}
+
+/* Cards */
+.card{
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.card-header{
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  border-bottom: 1px solid var(--border);
+  border-top-left-radius: var(--radius) !important;
+  border-top-right-radius: var(--radius) !important;
+}
+.card-title{
+  font-weight: 700;
+}
+
+/* Buttons */
+.btn{
+  border-radius: 12px;
+  font-weight: 600;
+}
+.btn-primary{
+  background: var(--primary);
+  border-color: var(--primary);
+}
+.btn-primary:hover{
+  background: var(--primary-2);
+  border-color: var(--primary-2);
+}
+.btn-outline-secondary{
+  border-color: #cbd5e1;
+  color: #334155;
+}
+.btn-outline-secondary:hover{
+  background:#e2e8f0;
+}
+
+/* Tables */
+.table{
+  margin-bottom: 0;
+}
+.table thead th{
+  color: #334155;
+  font-weight: 700;
+  border-bottom: 1px solid var(--border);
+}
+.table tbody tr{
+  border-top: 1px solid var(--border);
+}
+.table-hover tbody tr:hover{
+  background: #f8fafc;
+}
+
+/* Inputs */
+.form-control, .form-select{
+  border-radius: 12px;
+  border: 1px solid #dbe3f0;
+  padding: .6rem .75rem;
+}
+.form-control:focus, .form-select:focus{
+  border-color: rgba(37,99,235,.6);
+  box-shadow: 0 0 0 .25rem rgba(37,99,235,.12);
+}
+
+/* Alerts */
+.alert{
+  border-radius: 14px;
+  border: 1px solid rgba(15,23,42,.08);
+}
+
+/* Badges (estado/prioridad) */
+.badge{
+  border-radius: 999px;
+  padding: .45rem .6rem;
+  font-weight: 700;
+  letter-spacing: .2px;
+}
+
+.badge-open{ background: rgba(59,130,246,.12); color: #1d4ed8; border:1px solid rgba(59,130,246,.25); }
+.badge-inprogress{ background: rgba(245,158,11,.14); color: #b45309; border:1px solid rgba(245,158,11,.25); }
+.badge-resolved{ background: rgba(22,163,74,.12); color: #166534; border:1px solid rgba(22,163,74,.25); }
+
+.badge-low{ background: rgba(100,116,139,.12); color:#334155; border:1px solid rgba(100,116,139,.2); }
+.badge-medium{ background: rgba(6,182,212,.14); color:#0e7490; border:1px solid rgba(6,182,212,.25); }
+.badge-high{ background: rgba(239,68,68,.12); color:#b91c1c; border:1px solid rgba(239,68,68,.25); }
+
+/* Page headings */
+h1,h2{
+  font-weight: 800;
+  letter-spacing: -.4px;
+}
+.section-subtitle{
+  color: var(--muted);
+}
+
+/* Filter bar */
+.filter-card{
+  background: linear-gradient(180deg, #ffffff 0%, #fbfdff 100%);
+}
+.filter-actions .btn{
+  min-width: 120px;
+}
+
+/* Ticket title link */
+.ticket-link{
+  font-weight: 700;
+  color: #1d4ed8;
+}
+.ticket-link:hover{
+  color: #1e40af;
+}
+
+/* Footer helper */
+.small-muted{
+  color: var(--muted);
+  font-size: .92rem;
+}

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | Help Desk{% endblock %}
+
+{% block content %}
+<div class="row g-3">
+  <div class="col-12">
+    <div class="p-4 bg-white rounded shadow-sm">
+      <h3 class="mb-1">Dashboard</h3>
+      <p class="text-muted mb-0">
+        Bienvenida, <strong>{{ session.get("user_name") }}</strong>. Rol: <strong>{{ session.get("user_role") }}</strong>
+      </p>
+    </div>
+  </div>
+
+  <div class="col-md-6">
+    <div class="card shadow-sm border-0">
+      <div class="card-body">
+        <h5 class="card-title">Tickets</h5>
+        <p class="card-text text-muted">Ver lista y crear tickets nuevos.</p>
+        <a class="btn btn-outline-primary" href="{{ url_for('tickets_list') }}">Ir a Tickets</a>
+      </div>
+    </div>
+  </div>
+
+  {% if session.get("user_role") == "ADMIN" %}
+  <div class="col-md-6">
+    <div class="card shadow-sm border-0">
+      <div class="card-body">
+        <h5 class="card-title">Usuarios</h5>
+        <p class="card-text text-muted">Administrar roles (solo Admin).</p>
+        <a class="btn btn-outline-dark" href="{{ url_for('users_list') }}">Ver Usuarios</a>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

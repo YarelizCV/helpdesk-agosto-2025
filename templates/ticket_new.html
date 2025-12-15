@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Nuevo Ticket | Help Desk{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm border-0">
+  <div class="card-body">
+    <h3 class="mb-3">Crear Ticket</h3>
+
+    <form method="POST">
+      <div class="mb-3">
+        <label class="form-label">Título</label>
+        <input name="title" class="form-control" required />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Descripción</label>
+        <textarea name="description" class="form-control" rows="5" required></textarea>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Prioridad</label>
+        <select name="priority" class="form-select">
+          <option value="LOW">LOW</option>
+          <option value="MEDIUM" selected>MEDIUM</option>
+          <option value="HIGH">HIGH</option>
+        </select>
+      </div>
+
+      <button class="btn btn-primary">Guardar</button>
+      <a class="btn btn-outline-secondary" href="{{ url_for('tickets_list') }}">Cancelar</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

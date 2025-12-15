@@ -1,0 +1,139 @@
+<!-- templates/tickets_list.html -->
+{% extends "base.html" %}
+{% block title %}Tickets | Help Desk{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-3">
+  <div>
+    <h2 class="mb-1">Tickets</h2>
+    <div class="section-subtitle">Lista y gestión de tickets del sistema</div>
+  </div>
+
+  <div class="d-flex gap-2">
+    <a class="btn btn-primary" href="{{ url_for('ticket_new') }}">Nuevo Ticket</a>
+  </div>
+</div>
+
+<!-- Filtros -->
+<div class="card filter-card mb-4">
+  <div class="card-body">
+    <form method="GET" action="{{ url_for('tickets_list') }}">
+      <div class="row g-3 align-items-end">
+        <div class="col-12 col-lg-6">
+          <label class="form-label">Buscar por título</label>
+          <input
+            type="text"
+            class="form-control"
+            name="q"
+            placeholder="Ej: Error de login"
+            value="{{ request.args.get('q','') }}"
+          >
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-3">
+          <label class="form-label">Prioridad</label>
+          {% set pr = (request.args.get('priority','') or '')|upper %}
+          <select class="form-select" name="priority">
+            <option value="" {% if pr == "" %}selected{% endif %}>Todas</option>
+            <option value="LOW" {% if pr == "LOW" %}selected{% endif %}>LOW</option>
+            <option value="MEDIUM" {% if pr == "MEDIUM" %}selected{% endif %}>MEDIUM</option>
+            <option value="HIGH" {% if pr == "HIGH" %}selected{% endif %}>HIGH</option>
+          </select>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-3">
+          <label class="form-label">Estado</label>
+          {% set st = (request.args.get('status','') or '')|upper %}
+          <select class="form-select" name="status">
+            <option value="" {% if st == "" %}selected{% endif %}>Todos</option>
+            <option value="OPEN" {% if st == "OPEN" %}selected{% endif %}>OPEN</option>
+            <option value="IN_PROGRESS" {% if st == "IN_PROGRESS" %}selected{% endif %}>IN_PROGRESS</option>
+            <option value="RESOLVED" {% if st == "RESOLVED" %}selected{% endif %}>RESOLVED</option>
+          </select>
+        </div>
+
+        <div class="col-12">
+          <div class="d-flex gap-2 justify-content-end filter-actions">
+            <button class="btn btn-primary" type="submit">Filtrar</button>
+            <a class="btn btn-outline-secondary" href="{{ url_for('tickets_list') }}">Limpiar</a>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Tabla -->
+<div class="card">
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead>
+          <tr>
+            <th style="width:70px;" class="ps-4">#</th>
+            <th>Título</th>
+            <th style="width:140px;">Estado</th>
+            <th style="width:140px;">Prioridad</th>
+            <th style="width:180px;">Creado por</th>
+            <th style="width:180px;">Asignado a</th>
+            <th style="width:200px;" class="pe-4">Fecha</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {% if tickets and tickets|length > 0 %}
+            {% for t in tickets %}
+              <tr>
+                <td class="ps-4">
+                  <a class="ticket-link" href="{{ url_for('ticket_detail', ticket_id=t.id) }}">{{ t.id }}</a>
+                </td>
+
+                <td>
+                  <a class="ticket-link" href="{{ url_for('ticket_detail', ticket_id=t.id) }}">
+                    {{ t.title }}
+                  </a>
+                </td>
+
+                <td>
+                  {% set st2 = (t.status or '')|upper %}
+                  <span class="badge
+                    {% if st2 == 'OPEN' %}badge-open
+                    {% elif st2 == 'IN_PROGRESS' %}badge-inprogress
+                    {% elif st2 == 'RESOLVED' %}badge-resolved
+                    {% else %}badge-low{% endif %}
+                  ">
+                    {{ st2 if st2 else "N/A" }}
+                  </span>
+                </td>
+
+                <td>
+                  {% set pr2 = (t.priority or '')|upper %}
+                  <span class="badge
+                    {% if pr2 == 'LOW' %}badge-low
+                    {% elif pr2 == 'MEDIUM' %}badge-medium
+                    {% elif pr2 == 'HIGH' %}badge-high
+                    {% else %}badge-low{% endif %}
+                  ">
+                    {{ pr2 if pr2 else "N/A" }}
+                  </span>
+                </td>
+
+                <td>{{ t.creator_name or "-" }}</td>
+                <td>{{ t.assignee_name or "-" }}</td>
+                <td class="pe-4">{{ t.created_at or "-" }}</td>
+              </tr>
+            {% endfor %}
+          {% else %}
+            <tr>
+              <td colspan="7" class="text-center py-5">
+                <div class="fw-bold">No hay tickets para mostrar</div>
+                <div class="small-muted">Crea uno nuevo o ajusta los filtros.</div>
+              </td>
+            </tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

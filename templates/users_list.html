@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Usuarios | Help Desk{% endblock %}
+
+{% block content %}
+<div class="d-flex align-items-center justify-content-between mb-3">
+  <div>
+    <h2 class="mb-1">Usuarios</h2>
+    <p class="text-muted mb-0">Gestión de usuarios y roles del sistema</p>
+  </div>
+</div>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <div class="table-responsive">
+      <table class="table align-middle">
+        <thead>
+          <tr>
+            <th style="width:70px;">ID</th>
+            <th>Nombre</th>
+            <th>Email</th>
+            <th style="width:140px;">Rol</th>
+            <th style="width:180px;">Creado</th>
+            <th style="width:260px;">Acciones</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {% for u in users %}
+          <tr>
+            <td>{{ u.id }}</td>
+            <td>{{ u.name }}</td>
+            <td>{{ u.email }}</td>
+
+            <td>
+              {% set r = (u.role or '')|upper %}
+              <span class="badge
+                {% if r == 'ADMIN' %} bg-dark
+                {% elif r == 'AGENT' %} bg-primary
+                {% else %} bg-secondary
+                {% endif %}
+              ">
+                {{ r }}
+              </span>
+            </td>
+
+            <td>{{ u.created_at }}</td>
+
+            <td>
+              {% if (session.get("user_role") or "")|upper == "ADMIN" %}
+              <form class="d-flex gap-2" method="POST"
+                    action="{{ url_for('users_update_role', user_id=u.id) }}">
+                <select class="form-select form-select-sm" name="role" style="max-width: 160px;">
+                  <option value="ADMIN" {% if (u.role|upper) == "ADMIN" %}selected{% endif %}>ADMIN</option>
+                  <option value="AGENT" {% if (u.role|upper) == "AGENT" %}selected{% endif %}>AGENT</option>
+                  <option value="USER"  {% if (u.role|upper) == "USER" %}selected{% endif %}>USER</option>
+                </select>
+
+                <button class="btn btn-sm btn-primary" type="submit">Guardar</button>
+              </form>
+              {% else %}
+                <span class="text-muted">Sin permisos</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
